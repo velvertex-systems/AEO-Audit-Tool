@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AEO / GEO Audit Tool | Key2Biz Free Business Tools</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#071d5c;--blue:#3128d8;--gold:#ffc62b;--bg:#f4f5ff;--card:#fff;--text:#14224f;--muted:#5d6788;--line:#e2e5f5;--good:#138a4e;--warn:#b86e00;--bad:#c62f3b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}
+svg.lucide{width:20px;height:20px;flex:none}
+[hidden]{display:none!important}
+nav{background:var(--navy);color:#fff;padding:16px 0}
+nav .wrap,.row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.5rem;display:flex;gap:10px;align-items:center}
+.logo b,.logo svg{color:var(--gold)}
+.logo small{display:block;font-size:.7rem;font-weight:500;line-height:1}
+nav a{color:#fff;text-decoration:none;font-size:.9rem;margin-left:24px}
+nav a:hover{color:var(--gold)}
+header{padding:28px 0 64px;background:linear-gradient(120deg,#fff 35%,#e4e3ff)}
+.crumb{font-size:.82rem;color:var(--muted);margin-bottom:18px}
+h1{font-size:clamp(2.1rem,5vw,3.4rem);color:var(--navy);line-height:1.1}
+header p{max-width:540px;font-weight:600;margin:10px 0}
+header p:after{content:"";display:block;width:56px;height:4px;background:var(--gold);margin-top:12px}
+.badge{display:inline-block;padding:4px 14px;border-radius:99px;background:#fff;border:1px solid var(--line);font-size:.78rem;font-weight:700;margin-right:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 8px 24px #1a237e12}
+.input-card{margin-top:-36px}
+label{font-weight:700;display:flex;gap:8px;margin-bottom:8px}
+.form{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1;min-width:220px;padding:13px 16px;border:1.5px solid var(--line);border-radius:30px;font:inherit}
+input[aria-invalid=true]{border-color:var(--bad)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border:0;border-radius:30px;background:var(--blue);color:#fff;font-family:inherit;font-size:.9rem;font-weight:700;cursor:pointer;transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px #3128d83a}
+.btn.alt{background:#eceeff;color:var(--navy)}
+.btn.gold{background:var(--gold);color:var(--navy)}
+.btn:disabled{opacity:.6;cursor:wait;transform:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.error{color:var(--bad);font-weight:600;margin-top:10px}
+main{padding-top:24px;padding-bottom:40px}
+.center{text-align:center;padding:48px 20px}
+.center>svg{width:48px;height:48px;color:var(--blue)}
+.spin{width:52px;height:52px;border:5px solid var(--line);border-top-color:var(--blue);border-radius:50%;margin:auto auto 14px;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+h2{font-size:1.3rem;color:var(--navy);margin:32px 0 14px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.score{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.ring{position:relative;width:160px;height:160px}
+.ring svg{transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:12;stroke:var(--line);transition:stroke-dashoffset 1s}
+.ring span{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:2.6rem;font-weight:800}
+.ring small{font-size:.8rem;display:block;line-height:1}
+.pill{display:inline-block;padding:2px 12px;border-radius:99px;font-size:.75rem;font-weight:700;background:color-mix(in srgb,currentColor 12%,#fff)}
+.good{color:var(--good)}.warn{color:var(--warn)}.bad{color:var(--bad)}.na{color:var(--muted)}
+.bar{height:8px;background:var(--line);border-radius:9px;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:currentColor}
+.check{border-bottom:1px solid var(--line);padding:14px 0;break-inside:avoid}
+.check:last-child{border:0}
+.check p,.rec p{font-size:.88rem;color:var(--muted);margin-top:4px}
+.rec{margin-bottom:10px;break-inside:avoid}
+.demo{background:#fff4cf;border:2px dashed var(--warn);border-radius:12px;padding:12px 16px;font-weight:700;margin-bottom:14px}
+.note{font-size:.85rem;color:var(--muted);margin-bottom:12px}
+.cta{background:var(--navy);color:#fff;border-radius:16px;padding:22px;margin-top:32px}
+footer{text-align:center;padding:22px;font-size:.82rem;color:var(--muted)}
+@media(max-width:700px){nav .links{display:none}.form .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:2s!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}nav,header,footer,.input-card,.no-print,#empty{display:none!important}body{background:#fff}.card{box-shadow:none}.ring circle{transition:none}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <div class="logo"><i data-lucide="trending-up"></i><div>KEY<b>2</b>BIZ<small>Command Growth</small></div></div>
+  <div class="links"><a href="#">Home</a><a href="#">Services</a><a href="#">Resources</a><a href="#">Contact</a></div>
+</div></nav>
+
+<header><div class="wrap">
+  <div class="crumb">Home / Free Business Tools / AEO-GEO Audit</div>
+  <h1>AEO / GEO Audit Tool</h1>
+  <p>Analyze how well your website is optimized to appear in AI-powered search engines and answer engines.</p>
+  <span class="badge">Free Tool</span><span class="badge">AI Search Optimization</span>
+</div></header>
+
+<div class="wrap">
+  <section class="card input-card">
+    <form id="form" novalidate>
+      <label for="url"><i data-lucide="link"></i>Enter website URL</label>
+      <div class="form">
+        <input id="url" type="url" placeholder="https://example.com" autocomplete="url">
+        <button class="btn" id="go"><i data-lucide="search"></i>Analyze Website</button>
+        <button class="btn alt" type="button" id="clear">Clear</button>
+        <button class="btn gold" type="button" id="example">Try Example</button>
+      </div>
+      <div class="error" id="error" role="alert" hidden></div>
+    </form>
+  </section>
+</div>
+
+<main class="wrap">
+  <div class="card center" id="empty"><i data-lucide="scan-search"></i><h3>Your audit will appear here</h3><p class="note">Enter your website address and select Analyze Website, or select Try Example to preview a sample report.</p></div>
+  <div class="card center" id="loading" role="status" hidden><div class="spin"></div><strong>Analyzing your website…</strong><p class="note">This can take up to a minute.</p></div>
+  <div id="results" hidden></div>
+  <div class="cta row"><div><h3>Get Found in AI Search</h3><span>Optimise for both traditional search and AI-powered results.</span></div><button class="btn gold" id="improve">Improve Your Content</button></div>
+</main>
+<footer>Key2Biz – Free Business Tools. Scores are estimates and do not guarantee visibility in any search or AI platform.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@4.0.0/dist/jspdf.umd.min.js"></script>
+<script>
+/* ========== CONFIGURATION: change the backend address here ========== */
+const CONFIG = {
+    API_URL: 'http://127.0.0.1:8000/api/aeo-geo-audit',
+    TIMEOUT_MS: 60000
+};
+/* Backend contract
+   Request (POST JSON):  { "url": "https://site.com" }
+   Response:
+   { "url": "...", "audited_at": "ISO date", "overall_score": 0-100, "summary": "...",
+     "metrics":   { "ai_crawlability": 0-100, "structured_data": 0, "content_quality": 0,
+                    "answer_readiness": 0, "entity_optimization": 0, "technical_seo": 0 },
+     "checks":    { "aeo": [CHECK], "geo": [CHECK], "technical": [CHECK] },
+     "platforms": { "chatgpt": 0, "google_ai": 0, "perplexity": 0, "copilot": 0, "gemini": 0 },   (optional)
+     "recommendations": [ { "priority": "high|medium|low", "issue": "", "why": "", "solution": "" } ] }
+   CHECK = { "name": "", "status": "pass|warning|fail", "explanation": "", "recommendation": "" }
+   FastAPI note: enable CORSMiddleware for your Live Server origin (e.g. http://127.0.0.1:5500). */
+
+const METRICS = { ai_crawlability:'AI Crawlability', structured_data:'Structured Data', content_quality:'Content Quality', answer_readiness:'Answer Readiness', entity_optimization:'Entity Optimization', technical_seo:'Technical SEO' };
+const GROUPS = { aeo:'AEO Audit', geo:'GEO Audit (Generative Engine Optimization)', technical:'Technical Audit' };
+const PLATFORMS = { chatgpt:'ChatGPT Search', google_ai:'Google AI Overviews', perplexity:'Perplexity', copilot:'Microsoft Copilot', gemini:'Gemini' };
+const STATUS = { pass:['Pass','good'], warning:['Warning','warn'], fail:['Failed','bad'], failed:['Failed','bad'] };
+
+const $ = id => document.getElementById(id);
+const icons = () => window.lucide && lucide.createIcons();
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const num = v => (v === null || v === '' || !Number.isFinite(Number(v))) ? null : Math.round(Math.min(100, Math.max(0, Number(v))));
+const rate = s => s === null ? ['Not available','na'] : s >= 85 ? ['Excellent','good'] : s >= 70 ? ['Good','good'] : s >= 50 ? ['Needs Improvement','warn'] : ['Poor','bad'];
+
+let report = null, controller = null;
+
+/* Returns a normalised URL, or throws a readable error */
+function validateUrl(raw) {
+  let text = raw.trim();
+  if (!text) throw new Error('Enter a website URL, for example https://example.com');
+  if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(text)) text = 'https://' + text;
+  let u;
+  try { u = new URL(text); } catch { throw new Error('That URL is not valid. Check the spelling and try again.'); }
+  if (!/^https?:$/.test(u.protocol) || /\s/.test(raw.trim()) || !/\.[a-z0-9-]{2,}$/i.test(u.hostname) || u.username)
+    throw new Error('Enter a public website address starting with http:// or https://');
+  return u.href;
+}
+
+function showError(msg) {
+  $('error').textContent = msg;
+  $('error').hidden = !msg;
+}
+
+function setState(state) {
+  ['empty','loading','results'].forEach(id => $(id).hidden = id !== state);
+  $('go').disabled = $('example').disabled = state === 'loading';
+}
+
+/* Sends the URL to the FastAPI backend */
+async function runAudit(url) {
+  controller = new AbortController();
+  const current = controller;
+  const timer = setTimeout(() => current.abort(), CONFIG.TIMEOUT_MS);
+  report = null;
+  setState('loading');
+  try {
+    const res = await fetch(CONFIG.API_URL, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ url }), signal:current.signal });
+    const data = await res.json().catch(() => null);
+    if (!res.ok) throw new Error(typeof data?.detail === 'string' ? data.detail : `The audit server returned error ${res.status}.`);
+    if (!data || num(data.overall_score) === null) throw new Error('The audit server sent an incomplete response.');
+    if (current !== controller) return;
+    render({ ...data, url: data.url || url, demo:false });
+  } catch (err) {
+    if (current !== controller) return;          // cleared by the user
+    setState('empty');
+    showError(err.name === 'AbortError' ? 'The audit took too long. Please try again.'
+      : err instanceof TypeError ? 'Could not reach the audit service. Check that the backend is running, or select Try Example.'
+      : err.message);
+  } finally { clearTimeout(timer); }
+}
+
+/* Demonstration data, used only by the Try Example button */
+function sampleData() {
+  const c = (name, status, explanation, recommendation) => ({ name, status, explanation, recommendation });
+  const ok = (name, text) => c(name, 'pass', text, 'Keep this up to date.');
+  return {
+    demo:true, url:'https://example.com', overall_score:72,
+    summary:'A solid foundation. Direct answers, schema and author signals are the biggest opportunities.',
+    metrics:{ ai_crawlability:86, structured_data:55, content_quality:78, answer_readiness:64, entity_optimization:68, technical_seo:84 },
+    platforms:{ chatgpt:74, google_ai:69, perplexity:71, copilot:73, gemini:67 },
+    checks:{
+      aeo:[
+        c('FAQ content availability','warning','FAQs appear on only a few pages.','Add FAQs to key service pages.'),
+        ok('Question-based headings','Several headings mirror real questions.'),
+        c('Direct answer availability','warning','Some answers are buried in long paragraphs.','Answer in the first 40–60 words.'),
+        c('Featured snippet readiness','warning','Few lists or tables are present.','Add short definitions, steps and tables.'),
+        ok('Clear and concise answers','Most sentences are easy to follow.'),
+        c('Conversational search optimization','warning','Limited natural-language phrasing.','Write headings the way customers ask.')],
+      geo:[
+        ok('Entity clarity','The business and its services are named clearly.'),
+        ok('Brand information consistency','Name and contact details match across pages.'),
+        c('Author credibility signals','fail','No author names or biographies found.','Add bylines and author pages.'),
+        c('Trust and authority signals','warning','Few reviews or credentials shown.','Show testimonials and certifications.'),
+        c('Citation-friendly content','warning','Claims are hard to quote on their own.','Write self-contained factual statements.'),
+        ok('Factual content structure','Headings organise information logically.'),
+        c('Statistics and supporting evidence','fail','Claims lack figures and sources.','Add dated data with source links.')],
+      technical:[
+        ok('robots.txt availability','robots.txt is accessible.'),
+        ok('XML sitemap availability','A sitemap was found.'),
+        c('llms.txt availability','warning','No llms.txt file. It is an optional, emerging convention.','Consider adding /llms.txt; support varies by platform.'),
+        c('Schema markup','fail','No Organization or FAQ schema.','Add JSON-LD that matches visible content.'),
+        ok('Meta title and description','Both are present.'),
+        ok('Canonical URL','A canonical tag is set.'),
+        ok('HTTPS availability','The site loads over HTTPS.'),
+        ok('Mobile-friendly viewport','A viewport tag is present.')] },
+    recommendations:[
+      { priority:'high', issue:'Missing structured data', why:'Schema helps machines identify your business and content.', solution:'Add Organization and Service JSON-LD, then validate it.' },
+      { priority:'high', issue:'No author information', why:'Named expertise supports trust.', solution:'Add bylines linked to author biographies.' },
+      { priority:'medium', issue:'Answers are not direct', why:'Concise answers are easier to extract.', solution:'Open each section with a short answer.' },
+      { priority:'low', issue:'No llms.txt file', why:'It may help some AI tools find key pages.', solution:'Publish a brief /llms.txt.' }] };
+}
+
+/* ---------- Rendering ---------- */
+const bar = s => `<div class="bar ${rate(s)[1]}"><i style="width:${s ?? 0}%"></i></div>`;
+const pill = ([text, cls]) => `<span class="pill ${cls}">${text}</span>`;
+const scoreCard = (name, s) => `<div class="card"><div class="row"><strong>${name}</strong><b>${s ?? '–'}${s === null ? '' : '/100'}</b></div>${pill(rate(s))}${bar(s)}</div>`;
+
+function checkHtml(c) {
+  const st = STATUS[String(c.status).toLowerCase()] || ['Not checked','na'];
+  return `<div class="check"><div class="row"><strong>${esc(c.name)}</strong>${pill(st)}</div><p>${esc(c.explanation)}</p><p><b>Recommendation:</b> ${esc(c.recommendation || 'No action needed.')}</p></div>`;
+}
+
+function render(data) {
+  const overall = num(data.overall_score), [label, cls] = rate(overall);
+  const when = new Date(data.audited_at || Date.now());
+  report = { ...data, date: (isNaN(when) ? new Date() : when).toLocaleString() };
+  const avg = () => { const v = Object.keys(METRICS).map(k => num(data.metrics?.[k])).filter(x => x !== null); return v.length ? num(v.reduce((a,b) => a+b, 0) / v.length) : null; };
+  const recs = Array.isArray(data.recommendations) ? data.recommendations : [];
+  const length = 2 * Math.PI * 70;
+
+  $('results').innerHTML = `
+  ${data.demo ? '<div class="demo">Sample report: demonstration data only. No website was analyzed.</div>' : ''}
+  <div class="card">
+    <div class="row"><div><h3>${data.demo ? 'Sample' : 'Your'} AEO/GEO Audit Report – Key2Biz</h3><p class="note">${esc(report.url)}<br>${esc(report.date)}</p></div>
+      <div class="no-print"><button class="btn" data-act="pdf"><i data-lucide="download"></i>Download PDF Report</button> <button class="btn alt" data-act="print"><i data-lucide="printer"></i>Print Report</button></div></div>
+    <div class="score">
+      <div class="ring ${cls}"><svg width="160" height="160"><circle cx="80" cy="80" r="70"/><circle id="arc" cx="80" cy="80" r="70" style="stroke:currentColor;stroke-dasharray:${length};stroke-dashoffset:${length}"/></svg><span>${overall}<small>/100</small></span></div>
+      <div style="flex:1;min-width:220px">${pill([label, cls])}<p>${esc(data.summary || 'Review the checks below to see what to improve.')}</p></div>
+    </div>
+  </div>
+  <h2>Key performance metrics</h2>
+  <div class="grid">${Object.entries(METRICS).map(([k,n]) => scoreCard(n, num(data.metrics?.[k]))).join('')}</div>
+  ${Object.entries(GROUPS).map(([k,title]) => `<h2>${title}</h2><div class="card">${(data.checks?.[k] || []).map(checkHtml).join('') || '<p class="note">No results returned for this section.</p>'}</div>`).join('')}
+  <h2>AI search readiness</h2>
+  <p class="note">Estimated readiness indicators based on website audit signals. These platforms have not been directly tested.</p>
+  <div class="grid">${Object.entries(PLATFORMS).map(([k,n]) => scoreCard(n, num(data.platforms?.[k]) ?? avg())).join('')}</div>
+  <h2>Recommendations</h2>
+  ${['high','medium','low'].map(p => {
+    const list = recs.filter(r => String(r.priority).toLowerCase() === p);
+    const tone = { high:'bad', medium:'warn', low:'good' }[p];
+    return list.map(r => `<div class="card rec">${pill([p[0].toUpperCase() + p.slice(1) + ' Priority', tone])} <strong>${esc(r.issue)}</strong><p><b>Why it matters:</b> ${esc(r.why)}</p><p><b>Solution:</b> ${esc(r.solution)}</p></div>`).join('');
+  }).join('') || '<p class="note">No recommendations returned.</p>'}`;
+
+  setState('results');
+  icons();
+  requestAnimationFrame(() => requestAnimationFrame(() => $('arc').style.strokeDashoffset = length * (1 - overall / 100)));
+  $('results').scrollIntoView();
+}
+
+/* ---------- PDF export ---------- */
+function downloadPdf() {
+  if (!report) return;
+  if (!window.jspdf) return showError('The PDF library did not load. Use Print Report and choose "Save as PDF".');
+  const doc = new jspdf.jsPDF();
+  let y = 18;
+  const line = (text, size = 10, bold = false) => {
+    doc.setFontSize(size).setFont('helvetica', bold ? 'bold' : 'normal');
+    const clean = String(text ?? '').replace(/[–—]/g, '-').replace(/[‘’]/g, "'").replace(/[“”]/g, '"');
+    for (const part of doc.splitTextToSize(clean, 180)) {
+      if (y > 282) { doc.addPage(); y = 18; }
+      doc.text(part, 15, y);
+      y += size * .5;
+    }
+  };
+  const heading = t => { y += 4; line(t, 13, true); y += 1; };
+  const score = s => s === null ? 'N/A' : `${s}/100 (${rate(s)[0]})`;
+
+  line('Key2Biz AEO / GEO Audit Report', 17, true);
+  if (report.demo) line('SAMPLE DATA - no website was analyzed', 11, true);
+  line(`Website: ${report.url}`); line(`Audit date: ${report.date}`);
+  line(`Overall score: ${score(num(report.overall_score))}`, 12, true); line(report.summary);
+  heading('Key metrics');
+  Object.entries(METRICS).forEach(([k,n]) => line(`${n}: ${score(num(report.metrics?.[k]))}`));
+  Object.entries(GROUPS).forEach(([k,title]) => {
+    heading(title);
+    (report.checks?.[k] || []).forEach(c => { line(`[${(STATUS[String(c.status).toLowerCase()] || ['Not checked'])[0]}] ${c.name}`, 10, true); line(c.explanation); line(`Recommendation: ${c.recommendation || 'No action needed.'}`); });
+  });
+  heading('AI search readiness (estimated, platforms not directly tested)');
+  // Reuse the on-screen values so the PDF and dashboard always match
+  [...$('results').querySelectorAll('.grid')[1].children].forEach(el => line(`${el.querySelector('strong').textContent}: ${el.querySelector('b').textContent}`));
+  heading('Recommendations');
+  ['high','medium','low'].forEach(p => (report.recommendations || []).filter(r => String(r.priority).toLowerCase() === p)
+    .forEach(r => { line(`${p.toUpperCase()}: ${r.issue}`, 10, true); line(`Why: ${r.why}`); line(`Solution: ${r.solution}`); }));
+  doc.save(report.demo ? 'key2biz-aeo-geo-SAMPLE.pdf' : 'key2biz-aeo-geo-report.pdf');
+}
+
+/* ---------- Events ---------- */
+function reset() {
+  controller?.abort();
+  controller = report = null;
+  $('url').value = '';
+  $('url').removeAttribute('aria-invalid');
+  $('results').innerHTML = '';
+  showError('');
+  setState('empty');
+}
+
+$('form').addEventListener('submit', e => {
+  e.preventDefault();
+  showError('');
+  try {
+    const url = validateUrl($('url').value);
+    $('url').value = url;
+    $('url').removeAttribute('aria-invalid');
+    runAudit(url);
+  } catch (err) {
+    $('url').setAttribute('aria-invalid','true');
+    showError(err.message);
+  }
+});
+$('clear').onclick = () => { reset(); $('url').focus(); };
+$('example').onclick = () => { reset(); $('url').value = 'https://example.com'; render(sampleData()); };
+$('improve').onclick = () => { ($('results').querySelector('.rec') || $('url')).scrollIntoView({ block:'center' }); if (!report) $('url').focus(); };
+$('results').addEventListener('click', e => {
+  const act = e.target.closest('[data-act]')?.dataset.act;
+  if (act === 'pdf') downloadPdf();
+  if (act === 'print') window.print();
+});
+document.querySelectorAll('nav a').forEach(a => a.onclick = e => e.preventDefault()); // add your site links, then remove this line
+icons();
+</script>
+</body>
+</html>
